@@ -1,0 +1,32 @@
+name: ilumina
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pytorch>=2.1
+  - torchaudio>=2.1
+  - torchvision>=0.16
+  - numpy>=1.24
+  - scipy>=1.11
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - pip
+  - pip:
+    # TRIBE v2 from GitHub (includes plotting extras for brain visualization)
+    - "tribev2[plotting] @ git+https://github.com/facebookresearch/tribev2.git"
+    # Ilumina core deps not in conda
+    - nilearn>=0.10
+    - nibabel>=5.0
+    - statsmodels>=0.14
+    - click>=8.1
+    - rich>=13.0
+    - h5py>=3.9
+    - tqdm>=4.65
+    # Image-to-video conversion for image input support
+    - moviepy>=1.0
+    # Dev
+    - pytest>=7.0
+    # Install ilumina itself in editable mode
+    - -e .

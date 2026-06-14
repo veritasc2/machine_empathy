@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment
+.env
+.venv/
+env/
+
+# TRIBE v2 model cache
+cache/
+
+# Baseline data (generated, large)
+baselines/*.npz
+baselines/*.json
+!baselines/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test artifacts
+tests/fixtures/*.mp4
+tests/fixtures/*.npz

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ilumina"
+version = "0.1.0"
+description = "Detect emotional manipulation in media using predicted brain activity (TRIBE v2)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "nibabel>=5.0",
+    "nilearn>=0.10",
+    "statsmodels>=0.14",
+    "click>=8.1",
+    "rich>=13.0",
+    "h5py>=3.9",
+    "matplotlib>=3.7",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[project.scripts]
+ilumina = "ilumina.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["ilumina*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["ilumina", "scripts", "cache", "baselines"]
